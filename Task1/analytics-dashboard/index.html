@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Modern Analytics Dashboard</title>
+    <link rel="stylesheet" href="style.css" />
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="app.js" defer></script>
+    <!-- design and develop a modern Analytics Dashboard featuring responsive KPI cards,
+    adaptive grid systems, charts/placeholders, and professional table layouts 
+    that adjust seamlessly across desktop, tablet, and mobile screens -->
+  </head>
+  <body>
+    <div class="dashboard-layout">
+
+      <aside class="sidebar">
+        <nav>
+          <ol>
+            <li>Dashboard</li>
+            <li>Analytics</li>
+            <li>Reports</li>
+            <li>Settings</li>
+          </ol>
+        </nav>
+      </aside>
+
+      <div class="main-content">
+        <header class="topbar">
+          <button class="hamburger-icon">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <line x1="3" y1="12" x2="21" y2="12"></line>
+                  <line x1="3" y1="6" x2="21" y2="6"></line>
+                  <line x1="3" y1="18" x2="21" y2="18"></line>
+              </svg>
+          </button>
+          <input type="text" placeholder="Search..." class="search-bar" />
+          <span class="profile-avatar"></span>
+        </header>
+
+        <main class="dashboard-content">
+
+          <div class="kpi-cards">
+            <div class="kpi-card">
+              <div class="kpi-header">
+                <span class="kpi-title">Total Revenue</span>
+                <span class="kpi-icon">&lt;insert icon here &gt;</span>
+              </div>
+              <div class="kpi-content">
+                <span>$45,231.00</span>
+                <span style="color: greenyellow">+20.1% from last month</span>
+              </div>
+            </div>
+
+            <div class="kpi-card">
+              <div class="kpi-header">
+                <span class="kpi-title">Total Revenue</span>
+                <span class="kpi-icon">&lt;insert icon here &gt;</span>
+              </div>
+              <div class="kpi-content">
+                <span>$45,231.00</span>
+                <span style="color: greenyellow">+20.1% from last month</span>
+              </div>
+            </div>
+
+            <div class="kpi-card">
+              <div class="kpi-header">
+                <span class="kpi-title">Total Revenue</span>
+                <span class="kpi-icon">&lt;insert icon here &gt;</span>
+              </div>
+              <div class="kpi-content">
+                <span>$45,231.00</span>
+                <span style="color: greenyellow">+20.1% from last month</span>
+              </div>
+            </div>
+
+            <div class="kpi-card">
+              <div class="kpi-header">
+                <span class="kpi-title">Total Revenue</span>
+                <span class="kpi-icon">&lt;insert icon here &gt;</span>
+              </div>
+              <div class="kpi-content">
+                <span>$45,231.00</span>
+                <span style="color: greenyellow">+20.1% from last month</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="charts-grid">
+            <div class="chart-container">
+              <h3 class="chart-title">Revenue Overview</h3>
+              <canvas id="revenueChart"></canvas>
+            </div>
+            <div class="chart-container">
+              <h3 class="chart-title">User Growth</h3>
+              <canvas id="userChart"></canvas>
+            </div>
+          </div>
+
+          <div class="table-container">
+            <h2 class="table-title">Recent Transactions</h2>
+            <div class="table-wrapper">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Transaction ID</th>
+                    <th>User</th>
+                    <th>Date</th>
+                    <th>Amount</th>
+                    <th>Status</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                      <td>#TRX-9384</td>
+                      <td>Alice Johnson</td>
+                      <td>Oct 27, 2023</td>
+                      <td>$1,250.00</td>
+                      <td><span class="status-badge success">Completed</span></td>
+                  </tr>
+                  <tr>
+                      <td>#TRX-9385</td>
+                      <td>Bob Smith</td>
+                      <td>Oct 26, 2023</td>
+                      <td>$840.00</td>
+                      <td><span class="status-badge pending">Pending</span></td>
+                  </tr>
+                  <tr>
+                      <td>#TRX-9386</td>
+                      <td>Charlie Davis</td>
+                      <td>Oct 25, 2023</td>
+                      <td>$320.50</td>
+                      <td><span class="status-badge success">Completed</span></td>
+                  </tr>
+                  <tr>
+                      <td>#TRX-9387</td>
+                      <td>Diana Evans</td>
+                      <td>Oct 24, 2023</td>
+                      <td>$4,100.00</td>
+                      <td><span class="status-badge failed">Failed</span></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+        </main>
+      </div>
+    </div>
+  </body>
+</html>

@@ -1,0 +1,57 @@
+* {
+  margin:0;
+  padding:0;
+  box-sizing: border-box;
+}
+
+body{
+  background-color: rgba(240, 255, 255, 0.959);
+}
+
+.main{
+  max-width: 40vw;
+  margin: auto;
+  text-align: center;
+  padding: 1rem;
+  border: 0.5rem solid rgba(240, 255, 255, 0.685);
+}
+
+.card, .skeleton-card{
+  width: 100%;
+  background-color: white;
+  padding: 1.5rem;
+  border-radius: 1rem;
+  margin-bottom: 0.5rem;
+  box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+}
+
+.skeleton-text{
+  background-color: rgb(194, 194, 194);
+  background: linear-gradient(90deg, #e0e0e0 25%, #f0f0f0 50%, #e0e0e0 75%);
+  background-size: 200% 100%;
+  animation: shimmer 1.5s infinite linear;
+
+  border-radius: 0.25rem;
+  margin-bottom: 0.75rem;
+  
+}
+
+@keyframes shimmer {
+  0%{background-position: 200% 0;}
+  100% {background-position: -200% 0;}
+}
+
+.skeleton-text.title{
+  height: 1.5rem;
+  width: 60%;
+}
+
+.skeleton-text.body-line-1{
+  height: 1.2rem;
+  width: 100%;
+}
+
+.skeleton-text.body-line-2{
+  height: 1rem;
+  width: 80%;
+}

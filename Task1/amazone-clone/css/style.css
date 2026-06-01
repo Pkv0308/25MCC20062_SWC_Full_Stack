@@ -1,0 +1,343 @@
+/* --- CSS Variables (Our Design System) --- */
+:root {
+    --amazon-dark-blue: #131921;
+    --amazon-light-blue: #232f3e;
+    --amazon-yellow: #febd69;
+    --amazon-orange: #f90;
+    --bg-gray: #eaeded;
+    --text-white: #ffffff;
+    --text-dark: #0f1111;
+    
+    --font-stack: Arial, sans-serif;
+}
+
+/* --- Global Reset --- */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box; /* Ensures padding doesn't affect width */
+}
+
+body {
+    font-family: var(--font-stack);
+    background-color: var(--bg-gray);
+    color: var(--text-dark);
+}
+
+/* --- Typography Utilities --- */
+.text-small {
+    font-size: 0.75rem;
+    color: #cccccc;
+}
+.text-bold {
+    font-weight: bold;
+    font-size: 0.9rem;
+}
+
+/* --- Top Navigation Styles --- */
+#top-nav {
+    height: 60px;
+}
+
+/* The Amazon hover effect */
+.nav-item {
+    padding: 0.5rem;
+    margin: 0 0.1rem;
+    border: 1px solid transparent; /* Invisible border prevents layout jumping */
+    cursor: pointer;
+    border-radius: 2px;
+}
+
+.nav-item:hover {
+    border: 1px solid var(--text-white);
+}
+
+/* --- The Search Bar (Flexbox Magic) --- */
+.search-bar {
+    flex: 1; /* This tells the search bar to grow and fill all empty space! */
+    display: flex;
+    margin: 0 1rem;
+    border-radius: 4px;
+    overflow: hidden; /* Keeps the corners rounded even with child elements */
+    height: 40px;
+}
+
+.search-dropdown {
+    background-color: #f3f3f3;
+    border: none;
+    padding: 0 10px;
+    color: #555;
+    border-right: 1px solid #ccc;
+    cursor: pointer;
+}
+
+.search-input {
+    flex: 1; /* Makes the input text area fill the remaining space inside the search bar */
+    border: none;
+    outline: none;
+    padding: 0 10px;
+    font-size: 1rem;
+}
+
+.search-btn {
+    background-color: var(--amazon-yellow);
+    border: none;
+    padding: 0 15px;
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+.search-btn:hover {
+    background-color: var(--amazon-orange);
+}
+
+/* --- Bottom Navigation Styles --- */
+#bottom-nav {
+    height: 40px;
+    padding: 0 10px;
+    font-size: 0.9rem;
+    overflow-x: auto; /* Allows scrolling on smaller screens if items overflow */
+    white-space: nowrap; /* Prevents text from wrapping to the next line */
+}
+
+/* Hide scrollbar for a cleaner look */
+#bottom-nav::-webkit-scrollbar {
+    display: none;
+}
+
+/* --- Hero Banner & The Fade Effect --- */
+.hero-banner {
+    width: 100%;
+    height: 350px;
+    /* Using a real Amazon placeholder image for realism */
+    background-image: url('https://m.media-amazon.com/images/I/61lwJy4B8PL._SX3000_.jpg'); 
+    background-size: cover;
+    background-position: top center;
+    position: relative;
+    
+    /* This creates the signature Amazon fade effect at the bottom */
+    -webkit-mask-image: linear-gradient(to bottom, rgba(0,0,0,1) 50%, rgba(0,0,0,0) 100%);
+    mask-image: linear-gradient(to bottom, rgba(0,0,0,1) 50%, rgba(0,0,0,0) 100%);
+    
+    margin-bottom: -150px; /* Pulls the content below it upward to overlap the faded area */
+}
+
+/* --- Banner Carousel Arrows --- */
+.banner-arrow {
+    position: absolute;
+    top: 30%; /* Pushes the button down slightly above the center */
+    transform: translateY(-50%); /* Perfectly centers it vertically */
+    background: transparent;
+    border: 2px solid transparent; /* Invisible border for sizing */
+    color: var(--text-dark);
+    font-size: 3rem;
+    cursor: pointer;
+    padding: 20px 10px;
+    height: 250px;
+}
+
+/* Position left arrow */
+#banner-left {
+    left: 10px;
+}
+
+/* Position right arrow */
+#banner-right {
+    right: 10px;
+}
+
+/* Make it look like Amazon on hover */
+.banner-arrow:hover {
+    border: 2px solid var(--text-white);
+    border-radius: 4px;
+}
+
+/* --- Product Grid Layout --- */
+.product-grid-container {
+    display: grid;
+    /* The layout engine rule */
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 20px;
+    padding: 0 20px;
+    position: relative;
+    z-index: 2; /* Ensures the grid floats smoothly on top of the hero banner's faded margin */
+    max-width: 1500px;
+    margin: 0 auto; /* Centers the whole container layout on giant monitors */
+}
+
+/* --- Individual Product Card Styling --- */
+.product-card {
+    background-color: var(--text-white);
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    height: 420px;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+    border-radius: 4px;
+}
+
+.product-card h3 {
+    font-size: 1.3rem;
+    font-weight: 700;
+    color: var(--text-dark);
+    margin-bottom: 10px;
+}
+
+.card-image-box {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    margin-bottom: 15px;
+}
+
+.card-image-box img {
+    max-width: 100%;
+    max-height: 100%;
+    object-fit: contain; /* Prevents raw image stretching or distortion */
+    transition: transform 0.2s ease;
+}
+
+/* Micro-interaction: Scale image slightly on hover */
+.product-card:hover .card-image-box img {
+    transform: scale(1.03);
+}
+
+.card-link {
+    font-size: 0.85rem;
+    color: #007185;
+    text-decoration: none;
+}
+
+.card-link:hover {
+    color: #c7511f;
+    text-decoration: underline;
+}
+
+/* --- Global Footer Styles --- */
+.back-to-top {
+    background-color: #37475a;
+    color: var(--text-white);
+    text-align: center;
+    padding: 15px 0;
+    cursor: pointer;
+    font-size: 0.85rem;
+}
+
+.back-to-top:hover {
+    background-color: #485769;
+}
+
+.footer-links-container {
+    background-color: var(--amazon-light-blue);
+    color: var(--text-white);
+    padding: 40px 10%;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 30px;
+}
+
+.footer-column h4 {
+    font-size: 1rem;
+    margin-bottom: 15px;
+}
+
+.footer-column ul {
+    list-style: none;
+}
+
+.footer-column ul li {
+    margin-bottom: 10px;
+}
+
+.footer-column a {
+    color: #DDDDDD;
+    text-decoration: none;
+    font-size: 0.85rem;
+}
+
+.footer-column a:hover {
+    text-decoration: underline;
+}
+
+.footer-bottom {
+    background-color: var(--amazon-dark-blue);
+    color: #DDDDDD;
+    text-align: center;
+    padding: 20px;
+    font-size: 0.8rem;
+}
+
+/* --- Mobile Responsiveness (Media Queries) --- */
+@media (max-width: 768px) {
+    /* Modify Top Nav Layout */
+    #top-nav {
+        flex-wrap: wrap; /* Allows items to wrap to a new line */
+        height: auto;
+        padding: 10px;
+    }
+
+    /* Hide non-essential text to save space */
+    .nav-item .flex-col {
+        display: none; 
+    }
+
+    /* Move Search Bar to its own row */
+    .search-bar {
+        order: 5; /* Pushes it to the end of the flex container */
+        flex-basis: 100%; /* Forces it to take up the full width */
+        margin: 10px 0 0 0; 
+    }
+    
+    /* Make the bottom nav items more touch-friendly */
+    .nav-item {
+        padding: 10px;
+    }
+
+    /* Adjust Footer columns to stack neatly */
+    .footer-links-container {
+        padding: 30px 20px;
+        gap: 20px;
+    }
+}
+
+/* --- Phase 5: Sidebar & Overlay Styles --- */
+
+/* The dark background overlay */
+#overlay {
+    position: fixed;
+    top: 0; left: 0; width: 100%; height: 100%;
+    background-color: rgba(0, 0, 0, 0.7);
+    z-index: 99; /* Sits above everything else on the page */
+    display: none; /* Hidden by default */
+}
+
+/* The sidebar itself */
+#sidebar {
+    position: fixed;
+    top: 0; 
+    left: -360px; /* Starts 360px off the left side of the screen */
+    width: 360px; 
+    max-width: 80%; /* Ensures it doesn't take up the whole screen on phones */
+    height: 100%;
+    background-color: var(--text-white);
+    z-index: 100; /* Sits above the dark overlay */
+    transition: left 0.3s ease; /* This creates the smooth sliding animation */
+    overflow-y: auto;
+}
+
+/* The magic classes that JavaScript will trigger */
+#overlay.active { display: block; }
+#sidebar.active { left: 0; /* Slides into view! */ }
+
+.close-btn {
+    position: absolute;
+    top: 10px; right: -40px; /* Puts the X button just outside the white sidebar */
+    font-size: 1.5rem;
+    color: white;
+    background: none;
+    border: none;
+    cursor: pointer;
+}

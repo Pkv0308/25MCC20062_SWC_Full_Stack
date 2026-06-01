@@ -1,0 +1,16 @@
+/* --- Display & Flexbox Utilities --- */
+.flex { display: flex; }
+.flex-col { flex-direction: column; }
+.items-center { align-items: center; }
+.justify-between { justify-content: space-between; }
+.justify-center { justify-content: center; }
+
+/* --- Spacing Utilities --- */
+.m-1 { margin: 0.5rem; }
+.p-1 { padding: 0.5rem; }
+.p-2 { padding: 1rem; }
+
+/* --- Color Utilities --- */
+.bg-dark { background-color: var(--amazon-dark-blue); }
+.bg-light { background-color: var(--amazon-light-blue); }
+.text-white { color: var(--text-white); }

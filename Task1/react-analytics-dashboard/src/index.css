@@ -1,0 +1,358 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap');
+
+:root{
+    --base-background: #f3f4f6;
+    --card-background: #ffffff;
+    --primary-accent: #2563eb;
+    --text-primary: #111827;
+    --text-secondary: #6b7280;
+    --border-color: #e5e7eb;
+
+    --base-font: 'Inter',sans-serif;
+    --base-font-size: 16px;
+
+    --space-small: 0.5rem;
+    --space-medium: 1rem;
+    --space-large: 1.5rem;
+    
+    --base-border-radius: 0.5rem;
+    --base-shadow: 0 4px 6px rgba(0,0,0,0.05);
+}
+
+
+
+
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body{
+    font-family: var(--base-font);
+    background-color: var(--base-background);
+    color: var(--text-primary);
+    line-height: 1.5;
+    overflow-x: hidden;
+}
+
+img, canvas{
+    max-width: 100%;
+    height: auto;
+}
+
+.dashboard-layout{
+    display: flex;
+    min-height: 100vh;
+}
+
+.sidebar{
+    width: 250px;
+    /* height: 100%; */
+    background-color: var(--card-background);
+    border-right: 1px solid var(--border-color);
+    transition: transform 0.3s ease-in-out;
+    z-index: 50;
+}
+
+/* --- Sidebar Brand/Logo --- */
+.sidebar-brand {
+    display: flex;
+    align-items: center;
+    gap: var(--space-small);
+    padding: var(--space-medium) var(--space-large); 
+    margin-bottom: var(--space-large);
+    border-bottom: 1px solid var(--border-color);
+}
+
+.sidebar-brand h2 {
+    font-size: 1.25rem;
+    font-weight: 600;
+    color: var(--text-primary);
+}
+
+.sidebar-brand .brand-icon {
+    color: var(--primary-accent);
+}
+
+/* --- Sidebar Navigation --- */
+.sidebar-nav ul {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    /* gap: var(--space-small); Tighter gap for a modern look */
+}
+
+.sidebar-nav li {
+    display: flex;
+    align-items: center;
+    gap: var(--space-medium);
+    padding: var(--space-medium);
+    cursor: pointer;
+    /* border-radius: var(--base-border-radius); */
+    color: var(--text-secondary);
+    font-weight: 500;
+    transition: all 0.2s ease;
+}
+
+/* Hover State */
+.sidebar-nav li:hover {
+    background-color: var(--base-background);
+    color: var(--text-primary);
+}
+
+/* Active State (The current page) */
+.sidebar-nav li.active {
+    background-color: rgba(37, 99, 235, 0.1); /* Light version of primary accent */
+    color: var(--primary-accent);
+}
+
+/* --- Mobile Overlay Backdrop --- */
+.sidebar-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background-color: rgba(0, 0, 0, 0.5); /* Semi-transparent black */
+    z-index: 40; /* Sits right below the sidebar (which is z-index: 50) */
+    backdrop-filter: blur(2px); /* Optional: slight blur effect */
+}
+
+/* --- Mobile Close Button --- */
+.mobile-close-btn {
+    display: none; /* Hidden by default on desktop */
+    background: none;
+    border: none;
+    color: var(--text-secondary);
+    cursor: pointer;
+}
+
+/* --- Responsive Adjustments --- */
+@media screen and (max-width: 768px) {
+    .sidebar-brand {
+        justify-content: space-between; /* Pushes the X button to the right */
+    }
+    
+    .mobile-close-btn {
+        display: block; /* Show the X button on mobile */
+    }
+}
+
+.hamburger-icon {
+    background: none;
+    border: none;
+    cursor: pointer;
+    color: var(--text-secondary);
+    display: flex;
+    align-items: center;
+}
+
+.search-bar {
+    padding: 0.5rem 1rem;
+    border-radius: 9999px; /* Creates the pill shape */
+    border: 1px solid var(--border-color);
+    background-color: var(--base-background);
+    color: var(--text-primary);
+    outline: none;
+    width: 100%;
+    max-width: 300px;
+    margin: 0 var(--space-medium);
+}
+
+.search-bar:focus {
+    border-color: var(--primary-accent); /* Highlights blue when typing */
+}
+
+.profile-avatar {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    background-color: var(--primary-accent);
+    display: block;
+    flex-shrink: 0; /* Prevents it from being squished */
+}
+
+.main-content{
+    /* width: 100%; */
+    flex:1; /*takes up remaining width*/
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+}
+
+.topbar{
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: var(--space-medium) var(--space-large);
+    border-bottom: 1px solid var(--border-color);
+    background-color: var(--card-background);
+}
+
+.dashboard-content {
+    padding: var(--space-large);
+    flex: 1; /* Ensures it fills remaining vertical space */
+}
+
+@media screen and (max-width:768px) {
+    .sidebar {
+        position: fixed;
+        top: 0;
+        left: 0;
+        height: 100vh; /* Forces full height on mobile */
+        transform: translateX(-100%);
+    }
+    .sidebar.open {
+        transform: translateX(0);
+    }
+}
+
+@media screen and (min-width:769px) {
+    .hamburger-icon{
+        display: none;
+    }
+}
+
+.kpi-cards{
+    display: grid;
+    gap: var(--space-large);
+    grid-template-columns: repeat(auto-fit,minmax(240px,1fr));
+    /* This tells the browser: fit as many cards as you can that are at least 240px wide. 
+    If there isn't enough room, wrap them to the next line automatically. */
+}
+
+.kpi-card{
+    background-color: var(--card-background);
+    padding: var(--space-medium);
+    border-radius: var(--base-border-radius);
+    box-shadow: var(--base-shadow);
+    display: flex;
+    gap: var(--space-small);
+    flex-direction: column;
+}
+
+.kpi-header, .kpi-content{
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    color:var(--text-secondary);
+    gap: var(--space-large);
+}
+
+.kpi-content{
+    text-align: center;
+}
+
+.charts-grid{
+    display: grid;
+    gap: var(--space-large);
+    grid-template-columns: 1fr;
+    margin-top: var(--space-medium);
+}
+
+@media screen and (min-width:1024px) {
+    .charts-grid{
+        grid-template-columns: repeat(2,1fr);
+    }
+    
+}
+
+.chart-container{
+    background-color: var(--card-background);
+    padding: var(--space-large);
+    border-radius: var(--space-medium);
+    box-shadow: var(--base-shadow);
+    position: relative;
+    height: 400px;
+    width: 100%;
+}
+
+.chart-title {
+    margin-bottom: var(--space-medium);
+    font-size: 1.1rem;
+    color: var(--text-secondary);
+}
+
+.table-container{
+    margin-top: var(--space-large);
+    background-color: var(--card-background);
+    border-radius: var(--space-large);
+    box-shadow: var(--base-shadow);
+    padding: var(--space-large);
+}
+
+.table-title {
+    margin-bottom: var(--space-medium);
+    font-size: 1.1rem;
+    color: var(--text-secondary);
+}
+
+.table-wrapper{
+    width: 100%;
+    overflow-x: auto;
+}
+
+.data-table{
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+    min-width: 600px;
+}
+
+.data-table  th{
+    background-color: var(--base-background);
+    color: var(--text-secondary);
+    font-weight:600;
+    padding: var(--space-medium);
+    border-bottom: 2px solid var(--border-color);
+}
+
+.data-table  td{
+    padding: var(--space-medium);
+    border-bottom: 0.5px solid var(--border-color);
+    color: var(--text-primary)
+}
+
+/* --- Dynamic Table Hover States --- */
+/* Add a smooth transition so the color doesn't snap instantly */
+.data-table tbody tr {
+    transition: background-color 0.2s ease;
+}
+
+/* Success Hover (Light Green) */
+.data-table tbody tr[data-status="success"]:hover {
+    background-color: rgba(16, 185, 129, 0.2);
+}
+
+/* Pending Hover (Light Yellow/Orange) */
+.data-table tbody tr[data-status="pending"]:hover {
+    background-color: rgba(245, 158, 11, 0.2);
+}
+
+/* Failed Hover (Light Red) */
+.data-table tbody tr[data-status="failed"]:hover {
+    background-color: rgba(239, 68, 68, 0.2);
+}
+
+.status-badge {
+    padding: 0.25rem 0.75rem;
+    border-radius: 9999px; /* Pill shape */
+    font-size: 0.85rem;
+    font-weight: 500;
+}
+
+.status-badge.success {
+    background-color: rgba(16, 185, 129, 0.1);
+    color: #10b981;
+}
+
+.status-badge.pending {
+    background-color: rgba(245, 158, 11, 0.1);
+    color: #f59e0b;
+}
+
+.status-badge.failed {
+    background-color: rgba(239, 68, 68, 0.1);
+    color: #ef4444;
+}

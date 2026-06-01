@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Infinite Scroll Skeleton</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div class="container">
+      <h1>My Infinite Feed</h1>
+
+      <div id="feed-container"></div>
+
+      <div id="skeleton-loader" class="skeleton-wrapper hidden">
+        <div class="skeleton-card">
+          <div class="skeleton-avatar"></div>
+          <div class="skeleton-text-group">
+            <div class="skeleton-text title"></div>
+            <div class="skeleton-text body"></div>
+          </div>
+        </div>
+        <div class="skeleton-card">
+          <div class="skeleton-avatar"></div>
+          <div class="skeleton-text-group">
+            <div class="skeleton-text title"></div>
+            <div class="skeleton-text body"></div>
+          </div>
+        </div>
+      </div>
+
+      <div id="scroll-trigger" style="height: 1px; width: 100%"></div>
+    </div>
+
+    <script>
+    document.addEventListener("DOMContentLoaded", () => {
+    const feedContainer = document.getElementById('feed-container');
+    const skeletonLoader = document.getElementById('skeleton-loader');
+    const scrollTrigger = document.getElementById('scroll-trigger');
+    
+    let itemCount = 0;
+    const itemsPerLoad = 5;
+    let isFetching = false;
+
+    const fetchMoreData = () => {
+        if (isFetching) return;
+        isFetching = true;
+
+        // 1. Show the skeleton loader while fetching
+        skeletonLoader.classList.remove('hidden');
+
+        setTimeout(() => {
+            const fragment = document.createDocumentFragment();
+
+            for (let i = 0; i < itemsPerLoad; i++) {
+                itemCount++;
+                const card = document.createElement('div');
+                card.classList.add('real-card');
+                
+                card.innerHTML = `
+                    <img src="https://api.dicebear.com/7.x/avataaars/svg?seed=${itemCount}" alt="avatar">
+                    <div class="real-card-content">
+                        <h3>User ${itemCount}</h3>
+                        <p>This is the newly loaded content for card number ${itemCount}.</p>
+                    </div>
+                `;
+                fragment.appendChild(card);
+            }
+
+            // 2. Append the real items
+            feedContainer.appendChild(fragment);
+
+            // 3. Hide the skeleton loader 
+            skeletonLoader.classList.add('hidden');
+            
+            isFetching = false;
+
+            // 4. Force the observer to re-check the trigger's position
+            // (This ensures it keeps loading if the screen isn't full yet)
+            observer.unobserve(scrollTrigger);
+            observer.observe(scrollTrigger);
+
+        }, 1500);
+    };
+
+    const observerOptions = {
+        root: null, 
+        rootMargin: '0px 0px 100px 0px', 
+        threshold: 0
+    };
+
+    const observer = new IntersectionObserver((entries) => {
+        if (entries[0].isIntersecting) {
+            fetchMoreData();
+        }
+    }, observerOptions);
+
+    // Start observing
+    observer.observe(scrollTrigger);
+});
+    </script>
+  </body>
+</html>
